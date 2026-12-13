@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Agent orientation</title>
+  <meta name="description" content="Install Hermes Agent, choose a terminal, desktop, or messaging path, and look up which platforms support voice, files, threads, and streaming.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="mark" href="#top">Hermes Agent</a>
+    <nav class="mast-nav" aria-label="On this page">
+      <a href="#install">Install</a>
+      <a href="#paths">Paths</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#commands">Commands</a>
+      <a href="#loop">Learning loop</a>
+      <a href="https://hermes-agent.nousresearch.com/docs/">Docs</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="opening" id="top">
+      <p class="kicker">Orientation</p>
+      <h1>The agent that keeps what it learns.</h1>
+      <p class="lede">Hermes Agent is the self-improving agent from Nous Research. It creates skills from experience, improves them while you use them, and remembers across sessions. Run it on a laptop, a small VPS, or a serverless backend that sleeps when idle, and talk to it from the terminal or from a chat app.</p>
+      <ul class="facts">
+        <li>MIT license</li>
+        <li>Any model provider</li>
+        <li>Six terminal backends</li>
+        <li>One messaging gateway</li>
+      </ul>
+    </section>
+
+    <section id="install" class="panel">
+      <div class="section-head">
+        <h2>Install</h2>
+        <p>The desktop installer is the short path on Windows and macOS. These commands are the command-line install.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Install method">
+        <button type="button" role="tab" id="tab-unix" aria-controls="panel-unix" aria-selected="true">Linux, macOS, WSL2</button>
+        <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+        <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1">Android</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+        <div class="snippet">
+          <pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+          <button type="button" class="copy" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash">Copy</button>
+        </div>
+        <p class="after">Then reload the shell and start a conversation.</p>
+        <div class="snippet">
+          <pre><code>source ~/.bashrc
+hermes</code></pre>
+          <button type="button" class="copy" data-copy="source ~/.bashrc&#10;hermes">Copy</button>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+        <p class="after">Native Windows runs the CLI, gateway, TUI, and tools without WSL. Paste this in PowerShell. The same Linux command works inside WSL2.</p>
+        <div class="snippet">
+          <pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+          <button type="button" class="copy" data-copy="iex (irm https://hermes-agent.nousresearch.com/install.ps1)">Copy</button>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+        <p class="after">aarch64 Termux uses a signed APT repository with a stable channel and a canary channel. The package includes Python, Node.js, and the TUI. Do not use the desktop or server installer script.</p>
+        <p><a href="https://hermes-agent.nousresearch.com/docs/getting-started/termux">Termux install guide</a></p>
+      </div>
+      <div class="portal">
+        <h3>One login for the model and the tools</h3>
+        <p>Hermes works with Nous Portal, OpenRouter, OpenAI, or your own endpoint. <code>hermes setup --portal</code> logs you in with OAuth, sets Nous as the provider, and turns on the Tool Gateway: web search, image generation, text-to-speech, and a cloud browser under one subscription.</p>
+        <div class="snippet">
+          <pre><code>hermes setup --portal</code></pre>
+          <button type="button" class="copy" data-copy="hermes setup --portal">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="paths" class="panel">
+      <div class="section-head">
+        <h2>Three ways in</h2>
+        <p>Same agent. Pick the surface you will actually open.</p>
+      </div>
+      <ol class="paths">
+        <li>
+          <h3>Terminal</h3>
+          <p>A full TUI with multiline editing, slash commands, history, and streaming tool output.</p>
+          <code>hermes</code>
+        </li>
+        <li>
+          <h3>Desktop</h3>
+          <p>An installer for the command-line tools and the desktop app on Windows and macOS.</p>
+          <a href="https://hermes-agent.nousresearch.com/">Download Hermes Desktop</a>
+        </li>
+        <li>
+          <h3>Messaging</h3>
+          <p>One gateway process for Telegram, Discord, Slack, WhatsApp, Signal, email, and the rest. Set it up, start it, then message the bot.</p>
+          <code>hermes gateway setup</code>
+        </li>
+      </ol>
+    </section>
+
+    <section id="platforms" class="panel">
+      <div class="section-head">
+        <h2>Where a conversation can live</h2>
+        <p>Marks follow the platform comparison in the messaging guide. A labs plugin is labeled. Hermes Relay negotiates capabilities per connector and is not in this table.</p>
+      </div>
+      <div class="filters">
+        <label class="search">
+          <span class="visually-hidden">Filter platforms</span>
+          <input id="platform-query" type="search" placeholder="Filter by name" autocomplete="off">
+        </label>
+        <div class="chips" role="group" aria-label="Filter by capability">
+          <button type="button" class="chip" data-cap="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-cap="voice" aria-pressed="false">Voice</button>
+          <button type="button" class="chip" data-cap="images" aria-pressed="false">Images</button>
+          <button type="button" class="chip" data-cap="files" aria-pressed="false">Files</button>
+          <button type="button" class="chip" data-cap="threads" aria-pressed="false">Threads</button>
+          <button type="button" class="chip" data-cap="reactions" aria-pressed="false">Reactions</button>
+          <button type="button" class="chip" data-cap="typing" aria-pressed="false">Typing</button>
+          <button type="button" class="chip" data-cap="streaming" aria-pressed="false">Streaming</button>
+          <button type="button" class="chip" data-cap="labs" aria-pressed="false">Labs</button>
+        </div>
+      </div>
+      <p class="count" id="platform-count" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Messaging platform capabilities</caption>
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Voice</th>
+              <th scope="col">Images</th>
+              <th scope="col">Files</th>
+              <th scope="col">Threads</th>
+              <th scope="col">Reactions</th>
+              <th scope="col">Typing</th>
+              <th scope="col">Streaming</th>
+            </tr>
+          </thead>
+          <tbody id="platform-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="platform-empty" hidden>No platform matches that filter.</p>
+      <p class="note">Voice means spoken replies or voice-message transcription. Streaming means the message updates in place while the agent is still writing.</p>
+    </section>
+
+    <section id="commands" class="panel">
+      <div class="section-head">
+        <h2>Commands that match</h2>
+        <p>Once a conversation is open, most slash commands are the same in the terminal and in chat. Interrupt is the exception.</p>
+      </div>
+      <label class="search">
+        <span class="visually-hidden">Filter commands</span>
+        <input id="command-query" type="search" placeholder="Search commands" autocomplete="off">
+      </label>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">CLI and messaging commands</caption>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              <th scope="col">CLI</th>
+              <th scope="col">Messaging</th>
+            </tr>
+          </thead>
+          <tbody id="command-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="command-empty" hidden>No command matches that search.</p>
+    </section>
+
+    <section id="loop" class="panel">
+      <div class="section-head">
+        <h2>What the learning loop actually does</h2>
+        <p>The loop is five behaviors, not a slogan. Each one has a home in the docs.</p>
+      </div>
+      <ol class="loop">
+        <li>
+          <h3>Memory with nudges</h3>
+          <p>The agent curates memory and is periodically nudged to write down what should persist.</p>
+        </li>
+        <li>
+          <h3>Skills from hard tasks</h3>
+          <p>After complex work it can write a skill, a reusable procedure, instead of solving the same problem from scratch.</p>
+        </li>
+        <li>
+          <h3>Skills that revise themselves</h3>
+          <p>A skill can be improved while it is being used, so the written procedure catches up with what worked.</p>
+        </li>
+        <li>
+          <h3>Search across sessions</h3>
+          <p>FTS5 search plus a short LLM summary recalls earlier conversations without pasting the whole transcript back in.</p>
+        </li>
+        <li>
+          <h3>A model of you</h3>
+          <p>Honcho dialectic user modeling builds a longer picture of how you work. Skills follow the agentskills.io standard, so they stay portable.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Built by <a href="https://nousresearch.com">Nous Research</a>. The canonical docs, installer, and desktop download stay at <a href="https://hermes-agent.nousresearch.com/docs/">hermes-agent.nousresearch.com</a>.</p>
+    <p><a href="https://github.com/NousResearch/hermes-agent">Source</a> · <a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging">Messaging guide</a> · <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Installation guide</a></p>
+  </footer>
+  <div class="status" id="copy-status" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
